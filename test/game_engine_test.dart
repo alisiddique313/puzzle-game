@@ -90,7 +90,7 @@ void main() {
     expect(right.state.score, 4);
 
     final up = GameEngine.move(
-      GameState(
+      const GameState(
         board: [
           [0, 0, 0, 0],
           [2, 0, 0, 0],
@@ -122,13 +122,13 @@ void main() {
   });
 
   test('does not allow moves after game over', () {
-    final board = [
+    const board = [
       [2, 4, 2, 4],
       [4, 2, 4, 2],
       [2, 4, 2, 4],
       [4, 2, 4, 2],
     ];
-    final state = const GameState(board: board, over: true);
+    const state = GameState(board: board, over: true);
     final result = GameEngine.move(state, Direction.left);
     expect(result.changed, isFalse);
     expect(result.state, same(state));
