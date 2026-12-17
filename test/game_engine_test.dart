@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:puzzle_game/game/engine.dart';
 
@@ -82,7 +84,7 @@ void main() {
         ],
       ),
       Direction.right,
-      random: __importRandom(),
+      random: Random(1),
     );
     expect(right.state.board[0][3], 4);
     expect(right.state.score, 4);
