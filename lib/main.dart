@@ -85,36 +85,161 @@ class _MenuButton extends StatelessWidget {
 
 class GameScreen extends ConsumerWidget {
   const GameScreen({super.key});
-  @override Widget build(BuildContext context, WidgetRef ref) {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
     final game = ref.watch(gameProvider);
     final controller = ref.read(gameProvider.notifier);
     final best = ref.watch(bestProvider);
-    if (game.score > best) { WidgetsBinding.instance.addPostFrameCallback((_) => ref.read(bestProvider.notifier).state = game.score); }
-    return Scaffold(appBar: AppBar(title: const Text('2048 Puzzle'), actions: [
-      IconButton(tooltip: 'Undo', onPressed: controller.canUndo ? controller.undo : null, icon: const Icon(Icons.undo)),
-      IconButton(tooltip: 'New game', onPressed: () => _confirmRestart(context, controller), icon: const Icon(Icons.refresh)),
-    ]), body: SafeArea(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 480), child: Padding(
-      padding: const EdgeInsets.all(18), child: Column(children: [
-        Row(children: [Expanded(child: _ScoreBox(label: 'SCORE', value: game.score)), const SizedBox(width: 10), Expanded(child: _ScoreBox(label: 'BEST', value: best))]),
-        const SizedBox(height: 18),
-        Expanded(child: GestureDetector(behavior: HitTestBehavior.opaque,
-          onVerticalDragEnd: (d) { if ((d.primaryVelocity ?? 0).abs()>80) _move(ref, d.primaryVelocity! < 0 ? Direction.up : Direction.down); },
-          onHorizontalDragEnd: (d) { if ((d.primaryVelocity ?? 0).abs()>80) _move(ref, d.primaryVelocity! < 0 ? Direction.left : Direction.right); },
-          child: AspectRatio(aspectRatio: 1, child: Container(padding: const EdgeInsets.all(8), decoration: BoxDecoration(color: const Color(0xffbbada0), borderRadius: BorderRadius.circular(14)), child: Column(children: List.generate(4, (r) => Expanded(child: Row(children: List.generate(4, (c) => Expanded(child: Padding(padding: const EdgeInsets.all(4), child: _Tile(value: game.board[r][c]))))))))))),
-        const SizedBox(height: 16), const Text('Join the numbers and reach 2048.', style: TextStyle(fontWeight: FontWeight.w600)),
-        const SizedBox(height: 12), if (game.won || game.over) Card(child: Padding(padding: const EdgeInsets.all(12), child: Row(children: [Expanded(child: Text(game.over ? 'Game over!' : 'You reached 2048! Keep playing?')), TextButton(onPressed: controller.start, child: const Text('New game'))]))),
-      ]))))));
+    if (game.score > best) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        ref.read(bestProvider.notifier).state = game.score;
+      });
+    }
+    ref.listen(gameProvider, (previous, next) {
+      if (previous != null && !previous.over && next.over) {
+        if (next.won) ref.read(winsProvider.notifier).state++;
+      }
+    });
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('2048 Puzzle'),
+        actions: [
+          IconButton(
+            tooltip: 'Undo',
+            onPressed: controller.canUndo ? controller.undo : null,
+            icon: const Icon(Icons.undo),
+          ),
+          IconButton(
+            tooltip: 'New game',
+            onPressed: () => _confirmRestart(context, controller),
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 480),
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      Expanded(child: _ScoreBox(label: 'SCORE', value: game.score)),
+                      const SizedBox(width: 10),
+                      Expanded(child: _ScoreBox(label: 'BEST', value: best)),
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+                  Expanded(
+                    child: Center(
+                      child: AspectRatio(
+                        aspectRatio: 1,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onVerticalDragEnd: (details) {
+                            final velocity = details.primaryVelocity ?? 0;
+                            if (velocity.abs() > 80) {
+                              _move(ref, velocity < 0 ? Direction.up : Direction.down);
+                            }
+                          },
+                          onHorizontalDragEnd: (details) {
+                            final velocity = details.primaryVelocity ?? 0;
+                            if (velocity.abs() > 80) {
+                              _move(ref, velocity < 0 ? Direction.left : Direction.right);
+                            }
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: const Color(0xffbbada0),
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Column(
+                              children: List.generate(4, (row) {
+                                return Expanded(
+                                  child: Row(
+                                    children: List.generate(4, (column) {
+                                      return Expanded(
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(4),
+                                          child: _Tile(value: game.board[row][column]),
+                                        ),
+                                      );
+                                    }),
+                                  ),
+                                );
+                              }),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    'Join the numbers and reach 2048.',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 12),
+                  if (game.won || game.over)
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                game.over
+                                    ? 'Game over!'
+                                    : 'You reached 2048! Keep playing?',
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: controller.start,
+                              child: const Text('New game'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
-  void _move(WidgetRef ref, Direction d) {
-    final haptic = ref.read(hapticProvider);
-    if (haptic) HapticFeedback.selectionClick();
-    ref.read(gameProvider.notifier).move(d);
+
+  void _move(WidgetRef ref, Direction direction) {
+    if (ref.read(hapticProvider)) HapticFeedback.selectionClick();
+    if (ref.read(soundProvider)) SystemSound.play(SystemSoundType.click);
+    ref.read(gameProvider.notifier).move(direction);
   }
+
   void _confirmRestart(BuildContext context, GameController controller) {
-    showDialog(context: context, builder: (_) => AlertDialog(title: const Text('Start a new game?'), content: const Text('Your current game will be replaced.'), actions: [
-      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-      FilledButton(onPressed: () { controller.start(); Navigator.pop(context); }, child: const Text('Restart')),
-    ]));
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Start a new game?'),
+        content: const Text('Your current game will be replaced.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () {
+              controller.start();
+              Navigator.pop(dialogContext);
+            },
+            child: const Text('Restart'),
+          ),
+        ],
+      ),
+    );
   }
 }
 
