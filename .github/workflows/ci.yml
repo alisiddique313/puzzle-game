@@ -16,6 +16,8 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Generate Android and iOS platform scaffolding
+        run: flutter create --platforms=android,ios --project-name puzzle_game .
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze --fatal-infos
