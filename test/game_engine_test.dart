@@ -10,7 +10,7 @@ void main() {
   });
 
   test('merges equal tiles and scores correctly', () {
-    final state = GameState(
+    final state = const GameState(
       board: [
         [2, 2, 0, 0],
         [0, 0, 0, 0],
@@ -25,7 +25,7 @@ void main() {
   });
 
   test('does not merge a tile twice in one move', () {
-    final state = GameState(
+    final state = const GameState(
       board: [
         [2, 2, 2, 2],
         [0, 0, 0, 0],
@@ -40,7 +40,7 @@ void main() {
   });
 
   test('rejects invalid moves without spawning a tile', () {
-    final state = GameState(
+    final state = const GameState(
       board: [
         [2, 0, 0, 0],
         [0, 0, 0, 0],
@@ -75,7 +75,7 @@ void main() {
 
   test('supports right and vertical moves', () {
     final right = GameEngine.move(
-      GameState(
+      const GameState(
         board: [
           [2, 2, 0, 0],
           [0, 0, 0, 0],
@@ -105,7 +105,7 @@ void main() {
   });
 
   test('round-trips saved game state', () {
-    final original = GameState(
+    const original = GameState(
       board: [
         [2, 4, 8, 16],
         [0, 0, 0, 0],
@@ -128,7 +128,7 @@ void main() {
       [2, 4, 2, 4],
       [4, 2, 4, 2],
     ];
-    final state = GameState(board: board, over: true);
+    final state = const GameState(board: board, over: true);
     final result = GameEngine.move(state, Direction.left);
     expect(result.changed, isFalse);
     expect(result.state, same(state));
