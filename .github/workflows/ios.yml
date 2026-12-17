@@ -14,6 +14,8 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Generate iOS platform scaffolding
+        run: flutter create --platforms=ios --project-name puzzle_game .
       - run: flutter pub get
       - run: flutter analyze --fatal-infos
       - run: flutter test
