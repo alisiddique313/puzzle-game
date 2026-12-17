@@ -14,6 +14,7 @@ Future<void> main() async {
     soundProvider.overrideWith((ref) => prefs.getBool('sound') ?? true),
     hapticProvider.overrideWith((ref) => prefs.getBool('haptic') ?? true),
     gamesProvider.overrideWith((ref) => prefs.getInt('games_played') ?? 0),
+    historyProvider.overrideWith((ref) => prefs.getStringList('game_history') ?? <String>[]),
     winsProvider.overrideWith((ref) => prefs.getInt('games_won') ?? 0),
   ], child: const PuzzleApp()));
 }
@@ -24,18 +25,20 @@ final darkProvider = StateProvider<bool>((ref) => false);
 final soundProvider = StateProvider<bool>((ref) => true);
 final hapticProvider = StateProvider<bool>((ref) => true);
 final gamesProvider = StateProvider<int>((ref) => 0);
+final historyProvider = StateProvider<List<String>>((ref) => []);
 final winsProvider = StateProvider<int>((ref) => 0);
 
 class GameController extends StateNotifier<GameState> {
   GameController() : super(GameEngine.newGame()) { _restore(); }
   GameState? _previous;
   Future<void> _restore() async {
+    final generation = _generation;
     final p = await SharedPreferences.getInstance();
     final raw = p.getString('current_game');
     if (raw != null) { try { state = GameState.fromJson(jsonDecode(raw)); } catch (_) {} }
   }
   Future<void> _save() async => (await SharedPreferences.getInstance()).setString('current_game', jsonEncode(state.toJson()));
-  void start() { _previous = null; state = GameEngine.newGame(); _save(); }
+  void start({int? seed}) { _generation++; _previous = null; state = GameEngine.newGame(random: seed == null ? null : Random(seed)); _save(); }
   void undo() { if (_previous != null) { state = _previous!; _previous = null; _save(); } }
   bool get canUndo => _previous != null;
   void move(Direction d) {
@@ -98,6 +101,9 @@ class GameScreen extends ConsumerWidget {
     ref.listen(gameProvider, (previous, next) {
       if (previous != null && !previous.over && next.over) {
         if (next.won) ref.read(winsProvider.notifier).state++;
+        final history = [...ref.read(historyProvider)];
+        history.insert(0, jsonEncode({'date': DateTime.now().toIso8601String(), 'score': next.score, 'highest': next.highestTile, 'won': next.won}));
+        ref.read(historyProvider.notifier).state = history.take(20).toList();
       }
     });
     return Scaffold(
