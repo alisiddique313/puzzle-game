@@ -59,6 +59,34 @@ class PuzzleApp extends ConsumerWidget {
   const PuzzleApp({super.key});
   @override Widget build(BuildContext context, WidgetRef ref) {
     final dark = ref.watch(darkProvider);
+    ref.listen(bestProvider, (previous, value) async {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt('best_score', value);
+    });
+    ref.listen(darkProvider, (previous, value) async {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('dark_theme', value);
+    });
+    ref.listen(soundProvider, (previous, value) async {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('sound', value);
+    });
+    ref.listen(hapticProvider, (previous, value) async {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('haptic', value);
+    });
+    ref.listen(gamesProvider, (previous, value) async {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt('games_played', value);
+    });
+    ref.listen(winsProvider, (previous, value) async {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt('games_won', value);
+    });
+    ref.listen(historyProvider, (previous, value) async {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList('game_history', value);
+    });
     return MaterialApp(title: '2048 Puzzle', debugShowCheckedModeBanner: false,
       themeMode: dark ? ThemeMode.dark : ThemeMode.light,
       theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xffedc22e)), useMaterial3: true, scaffoldBackgroundColor: const Color(0xfffaf8ef)),
@@ -104,8 +132,10 @@ class GameScreen extends ConsumerWidget {
       });
     }
     ref.listen(gameProvider, (previous, next) {
+      if (previous != null && !previous.won && next.won) {
+        ref.read(winsProvider.notifier).state++;
+      }
       if (previous != null && !previous.over && next.over) {
-        if (next.won) ref.read(winsProvider.notifier).state++;
         final history = [...ref.read(historyProvider)];
         history.insert(0, jsonEncode({'date': DateTime.now().toIso8601String(), 'score': next.score, 'highest': next.highestTile, 'won': next.won}));
         ref.read(historyProvider.notifier).state = history.take(20).toList();
