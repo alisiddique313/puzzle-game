@@ -5,7 +5,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'game/engine.dart';
 
-void main() => runApp(const ProviderScope(child: PuzzleApp()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+  runApp(ProviderScope(overrides: [
+    bestProvider.overrideWith((ref) => prefs.getInt('best_score') ?? 0),
+    darkProvider.overrideWith((ref) => prefs.getBool('dark_theme') ?? false),
+    soundProvider.overrideWith((ref) => prefs.getBool('sound') ?? true),
+    hapticProvider.overrideWith((ref) => prefs.getBool('haptic') ?? true),
+    gamesProvider.overrideWith((ref) => prefs.getInt('games_played') ?? 0),
+    winsProvider.overrideWith((ref) => prefs.getInt('games_won') ?? 0),
+  ], child: const PuzzleApp()));
+}
 
 final gameProvider = StateNotifierProvider<GameController, GameState>((ref) => GameController());
 final bestProvider = StateProvider<int>((ref) => 0);
