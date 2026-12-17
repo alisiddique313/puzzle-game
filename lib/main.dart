@@ -32,13 +32,17 @@ final winsProvider = StateProvider<int>((ref) => 0);
 class GameController extends StateNotifier<GameState> {
   GameController() : super(GameEngine.newGame()) { _restore(); }
   GameState? _previous;
+  int _generation = 0;
   Future<void> _restore() async {
     final generation = _generation;
     final p = await SharedPreferences.getInstance();
     final raw = p.getString('current_game');
-    if (raw != null) { try { state = GameState.fromJson(jsonDecode(raw)); } catch (_) {} }
+    if (raw != null && generation == _generation) { try { state = GameState.fromJson(jsonDecode(raw)); } catch (_) {} }
   }
-  Future<void> _save() async => (await SharedPreferences.getInstance()).setString('current_game', jsonEncode(state.toJson()));
+  Future<void> _save() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('current_game', jsonEncode(state.toJson()));
+  }
   void start({int? seed}) { _generation++; _previous = null; state = GameEngine.newGame(random: seed == null ? null : Random(seed)); _save(); }
   void undo() { if (_previous != null) { state = _previous!; _previous = null; _save(); } }
   bool get canUndo => _previous != null;
