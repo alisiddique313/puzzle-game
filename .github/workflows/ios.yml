@@ -16,6 +16,8 @@ jobs:
           cache: true
       - name: Generate iOS platform scaffolding
         run: flutter create --platforms=ios --project-name puzzle_game .
+      - run: dart format .
+      - run: dart format --output=none --set-exit-if-changed .
       - run: flutter pub get
       - run: flutter analyze --fatal-infos
       - run: flutter test
