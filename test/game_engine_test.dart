@@ -4,32 +4,131 @@ import 'package:puzzle_game/game/engine.dart';
 void main() {
   test('starts with exactly two tiles', () {
     final game = GameEngine.newGame();
-    expect(game.board.expand((r) => r).where((v) => v != 0).length, 2);
+    expect(game.board.expand((row) => row).where((value) => value != 0).length, 2);
   });
+
   test('merges equal tiles and scores correctly', () {
-    final state = GameState(board: [[2,2,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]);
+    final state = GameState(
+      board: [
+        [2, 2, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+      ],
+    );
     final result = GameEngine.move(state, Direction.left);
     expect(result.changed, isTrue);
     expect(result.state.board[0][0], 4);
     expect(result.state.score, 4);
   });
+
   test('does not merge a tile twice in one move', () {
-    final state = GameState(board: [[2,2,2,2],[0,0,0,0],[0,0,0,0],[0,0,0,0]]);
+    final state = GameState(
+      board: [
+        [2, 2, 2, 2],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+      ],
+    );
     final result = GameEngine.move(state, Direction.left);
     expect(result.state.board[0][0], 4);
     expect(result.state.board[0][1], 4);
     expect(result.state.score, 8);
   });
-  test('rejects invalid moves', () {
-    final state = GameState(board: [[2,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]);
-    expect(GameEngine.move(state, Direction.left).changed, isFalse);
+
+  test('rejects invalid moves without spawning a tile', () {
+    final state = GameState(
+      board: [
+        [2, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+      ],
+    );
+    final result = GameEngine.move(state, Direction.left);
+    expect(result.changed, isFalse);
+    expect(result.state, same(state));
   });
+
   test('detects no legal moves on a full locked board', () {
-    final board = [[2,4,2,4],[4,2,4,2],[2,4,2,4],[4,2,4,2]];
+    final board = [
+      [2, 4, 2, 4],
+      [4, 2, 4, 2],
+      [2, 4, 2, 4],
+      [4, 2, 4, 2],
+    ];
     expect(GameEngine.canMove(board), isFalse);
   });
+
   test('detects legal moves when matching neighbors exist', () {
-    final board = [[2,2,4,8],[16,32,64,128],[256,512,1024,2],[4,8,16,32]];
+    final board = [
+      [2, 2, 4, 8],
+      [16, 32, 64, 128],
+      [256, 512, 1024, 2],
+      [4, 8, 16, 32],
+    ];
     expect(GameEngine.canMove(board), isTrue);
+  });
+
+  test('supports right and vertical moves', () {
+    final right = GameEngine.move(
+      GameState(
+        board: [
+          [2, 2, 0, 0],
+          [0, 0, 0, 0],
+          [0, 0, 0, 0],
+          [0, 0, 0, 0],
+        ],
+      ),
+      Direction.right,
+      random: __importRandom(),
+    );
+    expect(right.state.board[0][3], 4);
+    expect(right.state.score, 4);
+
+    final up = GameEngine.move(
+      GameState(
+        board: [
+          [0, 0, 0, 0],
+          [2, 0, 0, 0],
+          [2, 0, 0, 0],
+          [0, 0, 0, 0],
+        ],
+      ),
+      Direction.up,
+    );
+    expect(up.state.board[0][0], 4);
+    expect(up.state.score, 4);
+  });
+
+  test('round-trips saved game state', () {
+    final original = GameState(
+      board: [
+        [2, 4, 8, 16],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+      ],
+      score: 30,
+      won: true,
+    );
+    final restored = GameState.fromJson(original.toJson());
+    expect(restored.board, original.board);
+    expect(restored.score, original.score);
+    expect(restored.won, isTrue);
+  });
+
+  test('does not allow moves after game over', () {
+    final board = [
+      [2, 4, 2, 4],
+      [4, 2, 4, 2],
+      [2, 4, 2, 4],
+      [4, 2, 4, 2],
+    ];
+    final state = GameState(board: board, over: true);
+    final result = GameEngine.move(state, Direction.left);
+    expect(result.changed, isFalse);
+    expect(result.state, same(state));
   });
 }
