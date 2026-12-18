@@ -28,12 +28,16 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: PuzzleApp()));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Statistics'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Statistics'));
     await tester.pumpAndSettle();
     expect(find.text('Your progress'), findsOneWidget);
     expect(find.text('PERSONAL BEST'), findsOneWidget);
 
     await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('How to play'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('How to play'));
     await tester.pumpAndSettle();
