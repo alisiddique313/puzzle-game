@@ -321,7 +321,7 @@ class GameScreen extends ConsumerWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520),
             child: LayoutBuilder(builder: (context, constraints) {
-              final boardSize = min(constraints.maxWidth, constraints.maxHeight * .72);
+              final boardSize = min(constraints.maxWidth, max(160.0, constraints.maxHeight - 250));
               return Padding(
                 padding: const EdgeInsets.fromLTRB(18, 8, 18, 18),
                 child: Column(
