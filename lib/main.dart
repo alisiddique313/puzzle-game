@@ -166,7 +166,9 @@ class HomeScreen extends ConsumerWidget {
             constraints: const BoxConstraints(maxWidth: 520),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(24, 22, 24, 24),
-              child: Column(
+              child: SingleChildScrollView(
+                child: Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Row(
@@ -186,7 +188,7 @@ class HomeScreen extends ConsumerWidget {
                       ),
                     ],
                   ),
-                  const Spacer(),
+                  const SizedBox(height: 28),
                   Center(
                     child: Container(
                       padding: const EdgeInsets.all(22),
@@ -228,9 +230,10 @@ class HomeScreen extends ConsumerWidget {
                       Expanded(child: _SecondaryAction(icon: Icons.lightbulb_outline_rounded, label: 'How to play', onTap: () => _push(context, const HelpScreen()))),
                     ],
                   ),
-                  const Spacer(),
+                  const SizedBox(height: 24),
                   Text('A little strategy. A lot of satisfaction.', textAlign: TextAlign.center, style: TextStyle(color: _muted.withValues(alpha: .8), fontSize: 12, fontWeight: FontWeight.w600)),
                 ],
+                ),
               ),
             ),
           ),
@@ -401,7 +404,15 @@ class GameScreen extends ConsumerWidget {
                     Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Icon(Icons.touch_app_rounded, size: 15, color: _muted),
                       const SizedBox(width: 6),
-                      const Text('Swipe in any direction · Undo if you need a second chance', style: TextStyle(fontSize: 10, color: _muted)),
+                      const Flexible(
+                        child: Text(
+                          'Swipe in any direction · Undo if you need a second chance',
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 10, color: _muted),
+                        ),
+                      ),
                     ]),
                   ],
                 ),
