@@ -67,7 +67,9 @@ class GameController extends StateNotifier<GameState> {
   }
 
   void undo() {
-    if (_previous == null) return;
+    if (_previous == null) {
+      return;
+    }
     state = _previous!;
     _previous = null;
     _save();
@@ -77,7 +79,9 @@ class GameController extends StateNotifier<GameState> {
 
   void move(Direction direction) {
     final result = GameEngine.move(state, direction);
-    if (!result.changed) return;
+    if (!result.changed) {
+      return;
+    }
     _previous = state;
     state = result.state;
     _save();
@@ -349,11 +353,15 @@ class GameScreen extends ConsumerWidget {
                             behavior: HitTestBehavior.opaque,
                             onVerticalDragEnd: (details) {
                               final velocity = details.primaryVelocity ?? 0;
-                              if (velocity.abs() > 80) _move(ref, velocity < 0 ? Direction.up : Direction.down);
+                              if (velocity.abs() > 80) {
+                                _move(ref, velocity < 0 ? Direction.up : Direction.down);
+                              }
                             },
                             onHorizontalDragEnd: (details) {
                               final velocity = details.primaryVelocity ?? 0;
-                              if (velocity.abs() > 80) _move(ref, velocity < 0 ? Direction.left : Direction.right);
+                              if (velocity.abs() > 80) {
+                                _move(ref, velocity < 0 ? Direction.left : Direction.right);
+                              }
                             },
                             child: Container(
                               padding: const EdgeInsets.all(9),
