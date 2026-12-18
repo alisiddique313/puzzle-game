@@ -18,17 +18,20 @@ jobs:
           cache: true
       - name: Generate Android and iOS platform scaffolding
         run: flutter create --platforms=android,ios --project-name puzzle_game --org com.alisiddique313 .
+      - name: Apply Puzzle app branding
+        run: python3 tool/configure_android_branding.py && mkdir -p android/app/src/main/res/drawable && cp tool/android/puzzle_launcher.xml android/app/src/main/res/drawable/puzzle_launcher.xml
       - run: dart format .
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter pub get
       - run: flutter analyze --fatal-warnings
       - run: flutter test
       - run: flutter build apk --release
+      - run: cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/puzzle.apk
       - run: flutter build appbundle --release
       - uses: actions/upload-artifact@v4
         with:
-          name: 2048-puzzle-android-builds
+          name: puzzle-android-builds
           path: |
-            build/app/outputs/flutter-apk/app-release.apk
+            build/app/outputs/flutter-apk/puzzle.apk
             build/app/outputs/bundle/release/app-release.aab
           if-no-files-found: error
