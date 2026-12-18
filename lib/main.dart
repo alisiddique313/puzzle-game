@@ -406,8 +406,12 @@ class GameScreen extends ConsumerWidget {
   }
 
   void _move(WidgetRef ref, Direction direction) {
-    if (ref.read(hapticProvider)) HapticFeedback.selectionClick();
-    if (ref.read(soundProvider)) SystemSound.play(SystemSoundType.click);
+    if (ref.read(hapticProvider)) {
+      HapticFeedback.selectionClick();
+    }
+    if (ref.read(soundProvider)) {
+      SystemSound.play(SystemSoundType.click);
+    }
     ref.read(gameProvider.notifier).move(direction);
   }
 
