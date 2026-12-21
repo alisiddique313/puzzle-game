@@ -133,4 +133,40 @@ void main() {
     expect(result.changed, isFalse);
     expect(result.state, same(state));
   });
+  test('reaching 2048 marks the game as won', () {
+    const state = GameState(
+      board: [
+        [1024, 1024, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+      ],
+    );
+
+    final result = GameEngine.move(
+      state,
+      Direction.left,
+      random: Random(7),
+    );
+
+    expect(result.changed, isTrue);
+    expect(result.state.board[0][0], 2048);
+    expect(result.state.won, isTrue);
+    expect(result.state.score, 2048);
+  });
+
+  test('a move does not mutate the previous board snapshot', () {
+    const originalBoard = [
+      [2, 2, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+    ];
+    const state = GameState(board: originalBoard);
+
+    GameEngine.move(state, Direction.left, random: Random(3));
+
+    expect(state.board, originalBoard);
+  });
+
 }
