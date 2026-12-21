@@ -586,7 +586,7 @@ class SettingsScreen extends ConsumerWidget {
         ListTile(leading: const Icon(Icons.delete_outline_rounded, color: Colors.redAccent), title: const Text('Reset statistics'), subtitle: const Text('Clear your best score and game totals'), onTap: () => _confirmReset(context, ref)),
       ]),
       const SizedBox(height: 18),
-      const Center(child: Text('2048 PUZZLE  ·  VERSION 1.0.0', style: TextStyle(color: _muted, fontSize: 10, letterSpacing: 1, fontWeight: FontWeight.w800))),
+      const Center(child: Text('2048 PUZZLE  ·  VERSION 1.0.3', style: TextStyle(color: _muted, fontSize: 10, letterSpacing: 1, fontWeight: FontWeight.w800))),
     ]),
   );
 
