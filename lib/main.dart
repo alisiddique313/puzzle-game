@@ -425,13 +425,16 @@ class GameScreen extends ConsumerWidget {
   }
 
   void _move(WidgetRef ref, Direction direction) {
+    final before = ref.read(gameProvider);
+    ref.read(gameProvider.notifier).move(direction);
+    final after = ref.read(gameProvider);
+    if (identical(before, after)) return;
     if (ref.read(hapticProvider)) {
       HapticFeedback.selectionClick();
     }
     if (ref.read(soundProvider)) {
       SystemSound.play(SystemSoundType.click);
     }
-    ref.read(gameProvider.notifier).move(direction);
   }
 
   void _confirmRestart(BuildContext context, GameController controller) {
@@ -488,23 +491,53 @@ class _Tile extends StatelessWidget {
         ? (dark ? const Color(0xFF383D49) : const Color(0xFFD0C8BD))
         : (colors[value] ?? const Color(0xFF34313C));
     final textColor = value <= 4 ? const Color(0xFF645B52) : Colors.white;
+
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 115),
-      curve: Curves.easeOut,
+      duration: const Duration(milliseconds: 160),
+      curve: Curves.easeOutCubic,
       width: double.infinity,
       height: double.infinity,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(13),
-        boxShadow: value == 0 ? null : [BoxShadow(color: Colors.black.withValues(alpha: .10), blurRadius: 7, offset: const Offset(0, 3))],
+        boxShadow: value == 0
+            ? null
+            : [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: .10),
+                  blurRadius: 7,
+                  offset: const Offset(0, 3),
+                ),
+              ],
       ),
-      child: value == 0 ? const SizedBox.shrink() : FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Padding(
-          padding: const EdgeInsets.all(2),
-          child: Text('$value', style: TextStyle(fontSize: value >= 1024 ? 25 : value >= 128 ? 29 : 32, fontWeight: FontWeight.w900, color: textColor, letterSpacing: -1)),
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 190),
+        reverseDuration: const Duration(milliseconds: 120),
+        switchInCurve: Curves.easeOutBack,
+        switchOutCurve: Curves.easeIn,
+        transitionBuilder: (child, animation) => FadeTransition(
+          opacity: animation,
+          child: ScaleTransition(scale: animation, child: child),
         ),
+        child: value == 0
+            ? const SizedBox.shrink(key: ValueKey<int>(0))
+            : FittedBox(
+                key: ValueKey<int>(value),
+                fit: BoxFit.scaleDown,
+                child: Padding(
+                  padding: const EdgeInsets.all(2),
+                  child: Text(
+                    '$value',
+                    style: TextStyle(
+                      fontSize: value >= 1024 ? 25 : value >= 128 ? 29 : 32,
+                      fontWeight: FontWeight.w900,
+                      color: textColor,
+                      letterSpacing: -1,
+                    ),
+                  ),
+                ),
+              ),
       ),
     );
   }
