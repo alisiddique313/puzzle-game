@@ -18,7 +18,8 @@ void main() {
     expect(find.text('2048'), findsOneWidget);
     expect(find.text('NUMBER LAB'), findsOneWidget);
     expect(find.text('Make every move count.'), findsOneWidget);
-    expect(find.text('PLAY NOW'), findsOneWidget);
+    expect(find.text('ADVENTURE MODE'), findsOneWidget);
+    expect(find.text('CLASSIC MODE'), findsOneWidget);
     expect(find.text('Statistics'), findsOneWidget);
     expect(find.text('How to play'), findsOneWidget);
     expect(find.byTooltip('Settings'), findsOneWidget);
@@ -45,11 +46,13 @@ void main() {
     expect(find.text('Swipe to move'), findsOneWidget);
   });
 
-  testWidgets('play now opens the game board and score panels', (tester) async {
+  testWidgets('classic mode opens the game board and score panels', (tester) async {
     await tester.pumpWidget(const ProviderScope(child: PuzzleApp()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('PLAY NOW'));
+    await tester.ensureVisible(find.text('CLASSIC MODE'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('CLASSIC MODE'));
     await tester.pumpAndSettle();
     expect(find.text('YOUR BOARD'), findsOneWidget);
     expect(find.text('CURRENT SCORE'), findsOneWidget);

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'game/engine.dart';
+import 'adventure_mode.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -217,9 +218,19 @@ class HomeScreen extends ConsumerWidget {
                     height: 60,
                     child: FilledButton.icon(
                       style: FilledButton.styleFrom(backgroundColor: _gold, foregroundColor: _ink, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
+                      onPressed: () => _push(context, const AdventureMapScreen()),
+                      icon: const Icon(Icons.explore_rounded, size: 24),
+                      label: const Text('ADVENTURE MODE', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.1)),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    height: 54,
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
                       onPressed: () => _push(context, const GameScreen()),
-                      icon: const Icon(Icons.play_arrow_rounded, size: 26),
-                      label: const Text('PLAY NOW', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.2)),
+                      icon: const Icon(Icons.grid_view_rounded, size: 21),
+                      label: const Text('CLASSIC MODE', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.1)),
                     ),
                   ),
                   const SizedBox(height: 12),
