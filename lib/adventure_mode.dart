@@ -68,13 +68,13 @@ class AdventureProgress {
         final level = int.tryParse(entry.key.toString());
         final count = entry.value;
         if (level != null && level >= 1 && level <= 30 && count is int) {
-          parsedStars[level] = count.clamp(0, 3);
+          parsedStars[level] = count.clamp(0, 3).toInt();
         }
       }
     }
     final unlocked = json['highestUnlocked'];
     return AdventureProgress(
-      highestUnlocked: unlocked is int ? unlocked.clamp(1, 30) : 1,
+      highestUnlocked: unlocked is int ? unlocked.clamp(1, 30).toInt() : 1,
       stars: parsedStars,
     );
   }
@@ -382,7 +382,7 @@ class _AdventureGameScreenState extends State<AdventureGameScreen> {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('LEVEL MAP')),
+          TextButton(onPressed: () { Navigator.pop(dialogContext); Navigator.pop(context); }, child: const Text('LEVEL MAP')),
           FilledButton(
             onPressed: () {
               Navigator.pop(dialogContext);
