@@ -50,6 +50,8 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: PuzzleApp()));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('CLASSIC MODE'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('CLASSIC MODE'));
     await tester.pumpAndSettle();
     expect(find.text('YOUR BOARD'), findsOneWidget);
