@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart'; // Keep Flutter Material: material_ui is not a project dependency.
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'game/engine.dart';
@@ -365,7 +365,7 @@ class _AdventureGameScreenState extends State<AdventureGameScreen> {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('You created the ${target} tile!', textAlign: TextAlign.center),
+            Text('You created the $target tile!', textAlign: TextAlign.center),
             const SizedBox(height: 12),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -387,9 +387,14 @@ class _AdventureGameScreenState extends State<AdventureGameScreen> {
             onPressed: () {
               Navigator.pop(dialogContext);
               if (widget.level.number < 30) {
-                Navigator.pushReplacement(context, MaterialPageRoute<void>(
-                  builder: (_) => AdventureGameScreen(level: AdventureLevel.all[widget.level.number]),
-                ));
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => AdventureGameScreen(
+                      level: AdventureLevel.all[widget.level.number],
+                    ),
+                  ),
+                );
               } else {
                 Navigator.pop(context);
               }
