@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:flutter/material.dart'; // Keep Flutter Material: material_ui is not a project dependency.
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'game/engine.dart';
@@ -468,11 +468,15 @@ class _AdventureGameScreenState extends State<AdventureGameScreen> {
                   child: GestureDetector(
                     onHorizontalDragEnd: (details) {
                       final velocity = details.primaryVelocity ?? 0;
-                      if (velocity.abs() > 80) _move(velocity < 0 ? Direction.left : Direction.right);
+                      if (velocity.abs() > 80) {
+                        _move(velocity < 0 ? Direction.left : Direction.right);
+                      }
                     },
                     onVerticalDragEnd: (details) {
                       final velocity = details.primaryVelocity ?? 0;
-                      if (velocity.abs() > 80) _move(velocity < 0 ? Direction.up : Direction.down);
+                      if (velocity.abs() > 80) {
+                        _move(velocity < 0 ? Direction.up : Direction.down);
+                      }
                     },
                     child: Container(
                       padding: const EdgeInsets.all(8),
