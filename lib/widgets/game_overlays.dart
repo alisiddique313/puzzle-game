@@ -298,7 +298,7 @@ class _OverlayStat extends StatelessWidget {
                 child: Text(label,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                        color: AppPalette.muted, fontSize: 12))),
+                        color: Color(0xFF6B6280), fontSize: 12))),
           ],
         ),
         const SizedBox(height: 4),
@@ -306,7 +306,7 @@ class _OverlayStat extends StatelessWidget {
           fit: BoxFit.scaleDown,
           child: Text(formatScore(value),
               style: const TextStyle(
-                  color: Colors.white,
+                  color: AppPalette.ink,
                   fontSize: 22,
                   fontWeight: FontWeight.w800)),
         ),

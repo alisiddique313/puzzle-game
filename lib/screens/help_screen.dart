@@ -9,7 +9,7 @@ class HelpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
+    const dark = false;
     return PremiumBackground(
       dark: dark,
       child: Scaffold(
@@ -33,11 +33,14 @@ class HelpScreen extends StatelessWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.help_outline_rounded, size: 22),
+                            Icon(Icons.help_outline_rounded,
+                                size: 22, color: Colors.white),
                             SizedBox(width: 8),
                             Text('Help',
                                 style: TextStyle(
-                                    fontSize: 24, fontWeight: FontWeight.w800)),
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.w800,
+                                    color: Colors.white)),
                           ],
                         ),
                       ),
@@ -48,14 +51,14 @@ class HelpScreen extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: dark
-                          ? const Color(0xCC1A1033)
-                          : Colors.white.withValues(alpha: 0.92),
+                      color: Colors.white.withValues(alpha: 0.94),
                       borderRadius: BorderRadius.circular(24),
-                      border: Border.all(
-                          color: dark
-                              ? const Color(0x44C9A6FF)
-                              : const Color(0x33B14DFF)),
+                      boxShadow: [
+                        BoxShadow(
+                            color: Color(0x1A000000),
+                            blurRadius: 12,
+                            offset: Offset(0, 5))
+                      ],
                     ),
                     child: const Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,14 +137,14 @@ class HelpScreen extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: dark
-                          ? const Color(0xCC1A1033)
-                          : Colors.white.withValues(alpha: 0.92),
+                      color: Colors.white.withValues(alpha: 0.94),
                       borderRadius: BorderRadius.circular(24),
-                      border: Border.all(
-                          color: dark
-                              ? const Color(0x44C9A6FF)
-                              : const Color(0x33B14DFF)),
+                      boxShadow: [
+                        BoxShadow(
+                            color: Color(0x1A000000),
+                            blurRadius: 12,
+                            offset: Offset(0, 5))
+                      ],
                     ),
                     child: const Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

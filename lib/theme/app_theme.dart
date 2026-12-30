@@ -10,12 +10,12 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       fontFamily: 'Outfit',
-      scaffoldBackgroundColor: AppPalette.navy,
+      scaffoldBackgroundColor: AppPalette.sky,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: AppPalette.purple,
+        seedColor: AppPalette.sky,
         brightness: Brightness.dark,
-        primary: AppPalette.purple,
-        secondary: AppPalette.gold,
+        primary: AppPalette.adventure,
+        secondary: AppPalette.classic,
       ),
     );
     return base.copyWith(
@@ -44,12 +44,12 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       fontFamily: 'Outfit',
-      scaffoldBackgroundColor: const Color(0xFFF4EEFF),
+      scaffoldBackgroundColor: AppPalette.sky,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: AppPalette.purple,
+        seedColor: AppPalette.sky,
         brightness: Brightness.light,
-        primary: AppPalette.purpleDeep,
-        secondary: AppPalette.goldDeep,
+        primary: AppPalette.adventure,
+        secondary: AppPalette.classic,
       ),
     );
     return base.copyWith(

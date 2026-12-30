@@ -13,7 +13,7 @@ class SettingsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
+    const dark = false;
     final themeMode = ref.watch(themeModeProvider);
 
     return PremiumBackground(
@@ -39,11 +39,14 @@ class SettingsScreen extends ConsumerWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.settings_rounded, size: 22),
+                            Icon(Icons.settings_rounded,
+                                size: 22, color: Colors.white),
                             SizedBox(width: 8),
                             Text('Settings',
                                 style: TextStyle(
-                                    fontSize: 24, fontWeight: FontWeight.w800)),
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.w800,
+                                    color: Colors.white)),
                           ],
                         ),
                       ),
@@ -52,13 +55,12 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 18),
                   _SettingsTile(
-                    dark: dark,
                     icon: Icons.volume_up_rounded,
                     label: 'Sound Effects',
                     trailing: Switch(
                       value: ref.watch(soundProvider),
                       activeThumbColor: Colors.white,
-                      activeTrackColor: AppPalette.purple,
+                      activeTrackColor: AppPalette.classic,
                       onChanged: (value) {
                         ref.read(soundProvider.notifier).state = value;
                         GameAudio.instance.setSoundEnabled(value);
@@ -66,13 +68,12 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ),
                   _SettingsTile(
-                    dark: dark,
                     icon: Icons.music_note_rounded,
                     label: 'Background Music',
                     trailing: Switch(
                       value: ref.watch(musicProvider),
                       activeThumbColor: Colors.white,
-                      activeTrackColor: AppPalette.purple,
+                      activeTrackColor: AppPalette.classic,
                       onChanged: (value) {
                         ref.read(musicProvider.notifier).state = value;
                         GameAudio.instance.setMusicEnabled(value);
@@ -80,26 +81,23 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ),
                   _SettingsTile(
-                    dark: dark,
                     icon: Icons.phone_android_rounded,
                     label: 'Vibration',
                     trailing: Switch(
                       value: ref.watch(hapticProvider),
                       activeThumbColor: Colors.white,
-                      activeTrackColor: AppPalette.purple,
+                      activeTrackColor: AppPalette.classic,
                       onChanged: (value) =>
                           ref.read(hapticProvider.notifier).state = value,
                     ),
                   ),
                   _SettingsTile(
-                    dark: dark,
                     icon: Icons.palette_rounded,
                     label: 'Theme',
                     trailing: DropdownButtonHideUnderline(
                       child: DropdownButton<String>(
                         value: themeMode,
-                        dropdownColor:
-                            dark ? const Color(0xFF1C1236) : Colors.white,
+                        dropdownColor: Colors.white,
                         items: const [
                           DropdownMenuItem(
                               value: 'dark', child: Text('Dark Theme')),
@@ -117,14 +115,12 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ),
                   _SettingsTile(
-                    dark: dark,
                     icon: Icons.refresh_rounded,
                     iconColor: const Color(0xFFFF5A6A),
                     label: 'Reset Statistics',
                     onTap: () => _confirmReset(context, ref),
                   ),
                   _SettingsTile(
-                    dark: dark,
                     icon: Icons.info_outline_rounded,
                     label: 'About Application',
                     onTap: () => Navigator.of(context).push(
@@ -178,7 +174,6 @@ class SettingsScreen extends ConsumerWidget {
 
 class _SettingsTile extends StatelessWidget {
   const _SettingsTile({
-    required this.dark,
     required this.icon,
     required this.label,
     this.trailing,
@@ -186,7 +181,6 @@ class _SettingsTile extends StatelessWidget {
     this.iconColor = AppPalette.gold,
   });
 
-  final bool dark;
   final IconData icon;
   final String label;
   final Widget? trailing;
@@ -205,13 +199,14 @@ class _SettingsTile extends StatelessWidget {
           child: Ink(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             decoration: BoxDecoration(
-              color: dark
-                  ? const Color(0xCC1A1033)
-                  : Colors.white.withValues(alpha: 0.9),
+              color: Colors.white.withValues(alpha: 0.94),
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(
-                  color:
-                      dark ? const Color(0x44C9A6FF) : const Color(0x33B14DFF)),
+              boxShadow: [
+                BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.1),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4))
+              ],
             ),
             child: Row(
               children: [

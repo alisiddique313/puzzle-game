@@ -13,9 +13,7 @@ import '../widgets/game_board.dart';
 import '../widgets/game_overlays.dart';
 import '../widgets/neon_controls.dart';
 import '../widgets/premium_background.dart';
-import 'help_screen.dart';
 import 'settings_screen.dart';
-import 'statistics_screen.dart';
 
 class PlayScreen extends ConsumerStatefulWidget {
   const PlayScreen({super.key});
@@ -45,7 +43,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
   Widget build(BuildContext context) {
     final game = ref.watch(gameProvider);
     final best = ref.watch(bestProvider);
-    final dark = Theme.of(context).brightness == Brightness.dark;
+    const dark = false;
     final controller = ref.read(gameProvider.notifier);
 
     if (game.score > best) {
@@ -103,28 +101,21 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                         children: [
                           Row(
                             children: [
-                              const PuzzleLogo(compact: true),
+                              CircleIconButton(
+                                tooltip: 'Back',
+                                icon: Icons.arrow_back_rounded,
+                                dark: false,
+                                onPressed: () => Navigator.maybePop(context),
+                              ),
+                              const SizedBox(width: 10),
+                              Image.asset('assets/logo/logo.png',
+                                  width: 132, fit: BoxFit.contain),
                               const Spacer(),
                               CircleIconButton(
                                 tooltip: 'Settings',
                                 icon: Icons.settings_rounded,
-                                dark: dark,
+                                dark: false,
                                 onPressed: () => _open(const SettingsScreen()),
-                              ),
-                              const SizedBox(width: 8),
-                              CircleIconButton(
-                                tooltip: 'Statistics',
-                                icon: Icons.bar_chart_rounded,
-                                dark: dark,
-                                onPressed: () =>
-                                    _open(const StatisticsScreen()),
-                              ),
-                              const SizedBox(width: 8),
-                              CircleIconButton(
-                                tooltip: 'Help',
-                                icon: Icons.help_outline_rounded,
-                                dark: dark,
-                                onPressed: () => _open(const HelpScreen()),
                               ),
                             ],
                           ),
@@ -146,7 +137,6 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                                       dark: dark)),
                               const SizedBox(width: 8),
                               _ModeChip(
-                                  dark: dark,
                                   onAdventure: () =>
                                       _open(const AdventureMapScreen())),
                             ],
@@ -156,7 +146,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                             child: Center(
                               child: GameBoard(
                                 game: game,
-                                dark: dark,
+                                dark: false,
                                 onMove: _handleMove,
                               ),
                             ),
@@ -168,7 +158,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                                 child: ActionPill(
                                   label: 'Undo',
                                   icon: Icons.undo_rounded,
-                                  dark: dark,
+                                  dark: false,
                                   enabled: controller.canUndo,
                                   onPressed: () {
                                     controller.undo();
@@ -181,7 +171,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                                 child: ActionPill(
                                   label: 'Restart',
                                   icon: Icons.refresh_rounded,
-                                  dark: dark,
+                                  dark: false,
                                   onPressed: () =>
                                       _confirmNewGame(restart: true),
                                 ),
@@ -193,7 +183,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                                   label: 'New Game',
                                   icon: Icons.play_arrow_rounded,
                                   emphasized: true,
-                                  dark: dark,
+                                  dark: false,
                                   onPressed: () =>
                                       _confirmNewGame(restart: false),
                                 ),
@@ -205,9 +195,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                             '★  Reach 2048 and become a master!',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                                color: dark
-                                    ? AppPalette.muted
-                                    : const Color(0xFF6B6280),
+                                color: Colors.white,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600),
                           ),
@@ -321,8 +309,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
 }
 
 class _ModeChip extends StatelessWidget {
-  const _ModeChip({required this.dark, required this.onAdventure});
-  final bool dark;
+  const _ModeChip({required this.onAdventure});
   final VoidCallback onAdventure;
 
   @override
@@ -339,12 +326,14 @@ class _ModeChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         decoration: BoxDecoration(
-          color: dark
-              ? const Color(0xCC1A1033)
-              : Colors.white.withValues(alpha: 0.9),
+          color: Colors.white.withValues(alpha: 0.94),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-              color: dark ? const Color(0x44C9A6FF) : const Color(0x33B14DFF)),
+          boxShadow: [
+            BoxShadow(
+                color: Colors.black.withValues(alpha: 0.12),
+                blurRadius: 10,
+                offset: const Offset(0, 4))
+          ],
         ),
         child: const Row(
           mainAxisSize: MainAxisSize.min,

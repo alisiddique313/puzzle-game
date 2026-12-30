@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_palette.dart';
@@ -10,32 +12,16 @@ class PremiumBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    assert(() {
+      dark;
+      return true;
+    }());
     return DecoratedBox(
-      decoration: BoxDecoration(
-          gradient: dark ? AppPalette.darkGradient : AppPalette.lightGradient),
+      decoration: const BoxDecoration(gradient: AppPalette.lightGradient),
       child: Stack(
         children: [
-          Positioned(
-            top: -80,
-            right: -40,
-            child: _Glow(
-                color: dark ? const Color(0xFF7A2BFF) : const Color(0xFFD7B8FF),
-                size: 220),
-          ),
-          Positioned(
-            bottom: -60,
-            left: -50,
-            child: _Glow(
-                color: dark ? const Color(0xFFB14DFF) : const Color(0xFFFFD59A),
-                size: 260),
-          ),
-          Positioned(
-            bottom: 80,
-            right: -30,
-            child: _Glow(
-                color: dark ? const Color(0xFFFF4FA3) : const Color(0xFFFFC4E4),
-                size: 180),
-          ),
+          const Positioned.fill(
+              child: CustomPaint(painter: _ConfettiPainter())),
           child,
         ],
       ),
@@ -43,27 +29,39 @@ class PremiumBackground extends StatelessWidget {
   }
 }
 
-class _Glow extends StatelessWidget {
-  const _Glow({required this.color, required this.size});
-  final Color color;
-  final double size;
+class _ConfettiPainter extends CustomPainter {
+  const _ConfettiPainter();
 
   @override
-  Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(colors: [
-            color.withValues(alpha: 0.38),
-            color.withValues(alpha: 0)
-          ]),
-        ),
-      ),
-    );
+  void paint(Canvas canvas, Size size) {
+    final random = Random(11);
+    final colors = [
+      const Color(0xFFFFD24A),
+      const Color(0xFFFF6B8A),
+      const Color(0xFF5EE0B0),
+      const Color(0xFFFFA24A),
+      const Color(0xFFC08CFF),
+      Colors.white,
+    ];
+    for (var i = 0; i < 28; i++) {
+      final paint = Paint()
+        ..color = colors[i % colors.length].withValues(alpha: 0.85);
+      final x = random.nextDouble() * size.width;
+      final y = random.nextDouble() * size.height;
+      canvas.save();
+      canvas.translate(x, y);
+      canvas.rotate(random.nextDouble() * pi);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+            const Rect.fromLTWH(0, 0, 10, 6), const Radius.circular(2)),
+        paint,
+      );
+      canvas.restore();
+    }
   }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class PremiumCard extends StatelessWidget {
@@ -80,25 +78,27 @@ class PremiumCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    assert(() {
+      dark;
+      return true;
+    }());
     return Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: dark
-            ? const Color(0xCC1A1033)
-            : Colors.white.withValues(alpha: 0.86),
+        color: Colors.white.withValues(alpha: 0.94),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-            color: dark ? const Color(0x55C9A6FF) : const Color(0x33B14DFF)),
         boxShadow: [
           BoxShadow(
-            color: (dark ? AppPalette.purple : AppPalette.purpleDeep)
-                .withValues(alpha: 0.18),
-            blurRadius: 18,
+            color: Colors.black.withValues(alpha: 0.12),
+            blurRadius: 16,
             offset: const Offset(0, 8),
           ),
         ],
       ),
-      child: child,
+      child: DefaultTextStyle.merge(
+        style: const TextStyle(color: AppPalette.ink),
+        child: child,
+      ),
     );
   }
 }

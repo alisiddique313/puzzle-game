@@ -14,7 +14,7 @@ class StatisticsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
+    const dark = false;
     final games = ref.watch(gamesProvider);
     final wins = ref.watch(winsProvider);
     final losses = ref.watch(lossesProvider);
@@ -50,7 +50,9 @@ class StatisticsScreen extends ConsumerWidget {
                           'Statistics',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                              fontSize: 24, fontWeight: FontWeight.w800),
+                              fontSize: 24,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white),
                         ),
                       ),
                       CircleIconButton(
@@ -69,23 +71,20 @@ class StatisticsScreen extends ConsumerWidget {
                           child: _StatTile(
                               icon: Icons.emoji_events_rounded,
                               label: 'Total Games',
-                              value: '$games',
-                              dark: dark)),
+                              value: '$games')),
                       const SizedBox(width: 8),
                       Expanded(
                           child: _StatTile(
                               icon: Icons.emoji_events_outlined,
                               label: 'Wins',
-                              value: '$wins',
-                              dark: dark)),
+                              value: '$wins')),
                       const SizedBox(width: 8),
                       Expanded(
                           child: _StatTile(
                               icon: Icons.close_rounded,
                               iconColor: const Color(0xFFFF5A6A),
                               label: 'Losses',
-                              value: '$losses',
-                              dark: dark)),
+                              value: '$losses')),
                     ],
                   ),
                   const SizedBox(height: 8),
@@ -95,36 +94,30 @@ class StatisticsScreen extends ConsumerWidget {
                           child: _StatTile(
                               icon: Icons.star_rounded,
                               label: 'Best Score',
-                              value: formatScore(best),
-                              dark: dark)),
+                              value: formatScore(best))),
                       const SizedBox(width: 8),
                       Expanded(
                           child: _StatTile(
                               icon: Icons.diamond_rounded,
                               iconColor: const Color(0xFF7EC8FF),
                               label: 'Highest Tile',
-                              value: '$highest',
-                              dark: dark)),
+                              value: '$highest')),
                       const SizedBox(width: 8),
                       Expanded(
                           child: _StatTile(
                               icon: Icons.bar_chart_rounded,
                               iconColor: const Color(0xFF5DDC8A),
                               label: 'Average Score',
-                              value: formatScore(average),
-                              dark: dark)),
+                              value: formatScore(average))),
                     ],
                   ),
                   const SizedBox(height: 14),
                   PremiumLikeCard(
-                    dark: dark,
                     child: Column(
                       children: [
                         Text('Win Percentage',
                             style: TextStyle(
-                                color: dark
-                                    ? AppPalette.muted
-                                    : const Color(0xFF6B6280),
+                                color: const Color(0xFF6B6280),
                                 fontWeight: FontWeight.w700)),
                         const SizedBox(height: 12),
                         SizedBox(
@@ -158,7 +151,6 @@ class StatisticsScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 14),
                   PremiumLikeCard(
-                    dark: dark,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -214,9 +206,8 @@ class StatisticsScreen extends ConsumerWidget {
 }
 
 class PremiumLikeCard extends StatelessWidget {
-  const PremiumLikeCard({super.key, required this.child, required this.dark});
+  const PremiumLikeCard({super.key, required this.child});
   final Widget child;
-  final bool dark;
 
   @override
   Widget build(BuildContext context) {
@@ -224,12 +215,14 @@ class PremiumLikeCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: dark
-            ? const Color(0xCC1A1033)
-            : Colors.white.withValues(alpha: 0.9),
+        color: Colors.white.withValues(alpha: 0.94),
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-            color: dark ? const Color(0x44C9A6FF) : const Color(0x33B14DFF)),
+        boxShadow: [
+          BoxShadow(
+              color: Colors.black.withValues(alpha: 0.1),
+              blurRadius: 12,
+              offset: const Offset(0, 5))
+        ],
       ),
       child: child,
     );
@@ -241,14 +234,12 @@ class _StatTile extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.value,
-    required this.dark,
     this.iconColor = AppPalette.gold,
   });
 
   final IconData icon;
   final String label;
   final String value;
-  final bool dark;
   final Color iconColor;
 
   @override
@@ -256,12 +247,14 @@ class _StatTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
       decoration: BoxDecoration(
-        color: dark
-            ? const Color(0xCC1A1033)
-            : Colors.white.withValues(alpha: 0.9),
+        color: Colors.white.withValues(alpha: 0.94),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-            color: dark ? const Color(0x44C9A6FF) : const Color(0x33B14DFF)),
+        boxShadow: [
+          BoxShadow(
+              color: Colors.black.withValues(alpha: 0.1),
+              blurRadius: 10,
+              offset: const Offset(0, 4))
+        ],
       ),
       child: Column(
         children: [
@@ -273,7 +266,7 @@ class _StatTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                   fontSize: 10,
-                  color: dark ? AppPalette.muted : const Color(0xFF6B6280),
+                  color: const Color(0xFF6B6280),
                   fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
           FittedBox(

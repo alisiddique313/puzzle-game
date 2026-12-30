@@ -9,7 +9,7 @@ import '../game/engine.dart';
 final gameProvider =
     StateNotifierProvider<GameController, GameState>((ref) => GameController());
 final bestProvider = StateProvider<int>((ref) => 0);
-final themeModeProvider = StateProvider<String>((ref) => 'dark');
+final themeModeProvider = StateProvider<String>((ref) => 'light');
 final soundProvider = StateProvider<bool>((ref) => true);
 final musicProvider = StateProvider<bool>((ref) => true);
 final hapticProvider = StateProvider<bool>((ref) => true);

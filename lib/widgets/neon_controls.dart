@@ -25,6 +25,7 @@ class _CircleIconButtonState extends State<CircleIconButton> {
 
   @override
   Widget build(BuildContext context) {
+    final dark = widget.dark;
     return Tooltip(
       message: widget.tooltip,
       child: GestureDetector(
@@ -40,21 +41,16 @@ class _CircleIconButtonState extends State<CircleIconButton> {
             height: 42,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: widget.dark ? const Color(0xFF24164A) : Colors.white,
-              border: Border.all(
-                  color: widget.dark
-                      ? const Color(0x66C9A6FF)
-                      : const Color(0x33B14DFF)),
+              color: dark ? Colors.white : Colors.white,
               boxShadow: [
                 BoxShadow(
-                  color: AppPalette.purple.withValues(alpha: 0.22),
-                  blurRadius: 12,
+                  color: Colors.black.withValues(alpha: 0.14),
+                  blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
               ],
             ),
-            child: Icon(widget.icon,
-                color: widget.dark ? Colors.white : AppPalette.ink, size: 20),
+            child: Icon(widget.icon, color: AppPalette.sky, size: 20),
           ),
         ),
       ),
@@ -81,12 +77,14 @@ class ScoreBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: dark
-            ? const Color(0xCC1A1033)
-            : Colors.white.withValues(alpha: 0.9),
+        color: Colors.white.withValues(alpha: 0.94),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-            color: dark ? const Color(0x44C9A6FF) : const Color(0x33B14DFF)),
+        boxShadow: [
+          BoxShadow(
+              color: Colors.black.withValues(alpha: 0.12),
+              blurRadius: 10,
+              offset: const Offset(0, 4))
+        ],
       ),
       child: Row(
         children: [
@@ -101,7 +99,7 @@ class ScoreBadge extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: dark ? AppPalette.muted : const Color(0xFF6B6280),
+                    color: const Color(0xFF6B6280),
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.6,
@@ -117,7 +115,7 @@ class ScoreBadge extends StatelessWidget {
                     child: Text(
                       formatScore(animated.round()),
                       style: TextStyle(
-                        color: dark ? Colors.white : AppPalette.ink,
+                        color: AppPalette.ink,
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
                       ),
@@ -173,14 +171,14 @@ class _AnimatedScoreBadgeState extends State<AnimatedScoreBadge> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: widget.dark
-            ? const Color(0xCC1A1033)
-            : Colors.white.withValues(alpha: 0.9),
+        color: Colors.white.withValues(alpha: 0.94),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-            color: widget.dark
-                ? const Color(0x44C9A6FF)
-                : const Color(0x33B14DFF)),
+        boxShadow: [
+          BoxShadow(
+              color: Colors.black.withValues(alpha: 0.12),
+              blurRadius: 10,
+              offset: const Offset(0, 4))
+        ],
       ),
       child: Row(
         children: [
@@ -195,9 +193,7 @@ class _AnimatedScoreBadgeState extends State<AnimatedScoreBadge> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: widget.dark
-                        ? AppPalette.muted
-                        : const Color(0xFF6B6280),
+                    color: const Color(0xFF6B6280),
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.6,
@@ -214,7 +210,7 @@ class _AnimatedScoreBadgeState extends State<AnimatedScoreBadge> {
                     child: Text(
                       formatScore(animated.round()),
                       style: TextStyle(
-                        color: widget.dark ? Colors.white : AppPalette.ink,
+                        color: AppPalette.ink,
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
                       ),
@@ -258,6 +254,7 @@ class _ActionPillState extends State<ActionPill> {
   @override
   Widget build(BuildContext context) {
     final enabled = widget.enabled;
+    final dark = widget.dark;
     return GestureDetector(
       onTapDown: enabled ? (_) => setState(() => _pressed = true) : null,
       onTapCancel: () => setState(() => _pressed = false),
@@ -276,19 +273,13 @@ class _ActionPillState extends State<ActionPill> {
               gradient: widget.emphasized ? AppPalette.neonButton : null,
               color: widget.emphasized
                   ? null
-                  : (widget.dark ? const Color(0xFF221544) : Colors.white),
+                  : (dark ? Colors.white : Colors.white),
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(
-                color: widget.emphasized
-                    ? const Color(0x66FFFFFF)
-                    : (widget.dark
-                        ? const Color(0x44C9A6FF)
-                        : const Color(0x33B14DFF)),
-              ),
               boxShadow: [
                 BoxShadow(
-                  color: (widget.emphasized ? AppPalette.purple : Colors.black)
-                      .withValues(alpha: 0.22),
+                  color:
+                      (widget.emphasized ? AppPalette.adventure : Colors.black)
+                          .withValues(alpha: 0.22),
                   blurRadius: 14,
                   offset: const Offset(0, 6),
                 ),
@@ -298,9 +289,7 @@ class _ActionPillState extends State<ActionPill> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(widget.icon,
-                    color: widget.emphasized || widget.dark
-                        ? Colors.white
-                        : AppPalette.ink,
+                    color: widget.emphasized ? Colors.white : AppPalette.ink,
                     size: 18),
                 const SizedBox(width: 6),
                 Flexible(
@@ -309,9 +298,7 @@ class _ActionPillState extends State<ActionPill> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: widget.emphasized || widget.dark
-                          ? Colors.white
-                          : AppPalette.ink,
+                      color: widget.emphasized ? Colors.white : AppPalette.ink,
                       fontWeight: FontWeight.w800,
                       fontSize: 13,
                     ),
@@ -371,7 +358,7 @@ class _NeonPrimaryButtonState extends State<NeonPrimaryButton> {
                 ? null
                 : [
                     BoxShadow(
-                        color: AppPalette.purple.withValues(alpha: 0.4),
+                        color: AppPalette.adventure.withValues(alpha: 0.4),
                         blurRadius: 18,
                         offset: const Offset(0, 8))
                   ],

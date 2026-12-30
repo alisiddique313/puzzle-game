@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../game/engine.dart';
-import '../theme/app_palette.dart';
 import 'glossy_tile.dart';
 
 class GameBoard extends StatelessWidget {
@@ -37,16 +36,15 @@ class GameBoard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: dark ? const Color(0xFF140C28) : const Color(0xFFE7DCF8),
+            color: const Color(0xFF1558C4),
             borderRadius: BorderRadius.circular(28),
             border: Border.all(
-                color: dark ? const Color(0x66C9A6FF) : const Color(0x55B14DFF),
-                width: 1.4),
+                color: Colors.white.withValues(alpha: 0.28), width: 1.4),
             boxShadow: [
               BoxShadow(
-                color: AppPalette.purple.withValues(alpha: dark ? 0.28 : 0.16),
-                blurRadius: 28,
-                offset: const Offset(0, 14),
+                color: Colors.black.withValues(alpha: 0.18),
+                blurRadius: 22,
+                offset: const Offset(0, 10),
               ),
             ],
           ),

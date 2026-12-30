@@ -36,7 +36,7 @@ values.mkdir(parents=True, exist_ok=True)
 (values / "colors.xml").write_text(
     """<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="puzzle_splash_background">#0B0618</color>
+    <color name="puzzle_splash_background">#1C6BE0</color>
 </resources>
 """,
     encoding="utf-8",

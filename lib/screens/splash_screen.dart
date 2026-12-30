@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_palette.dart';
-import '../widgets/neon_controls.dart';
 import '../widgets/premium_background.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -49,21 +48,13 @@ class _SplashScreenState extends State<SplashScreen>
                 ScaleTransition(
                   scale: CurvedAnimation(
                       parent: _controller, curve: Curves.easeOutBack),
-                  child: const Column(
+                  child: Column(
                     children: [
-                      Center(child: PuzzleLogo()),
-                      SizedBox(height: 28),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          _MiniTile(value: '16', color: AppPalette.tilePurple),
-                          SizedBox(width: 18),
-                          _MiniTile(
-                              value: '128',
-                              color: AppPalette.tileGold,
-                              darkText: true),
-                        ],
-                      ),
+                      Image.asset('assets/logo/logo.png',
+                          width: 300, fit: BoxFit.contain),
+                      const SizedBox(height: 12),
+                      Image.asset('assets/logo/mascot.png',
+                          height: 150, fit: BoxFit.contain),
                     ],
                   ),
                 ),
@@ -71,8 +62,8 @@ class _SplashScreenState extends State<SplashScreen>
                 const Text(
                   'Play  ·  Merge  ·  Win',
                   style: TextStyle(
-                      color: AppPalette.gold,
-                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
                       letterSpacing: 0.6),
                 ),
                 const SizedBox(height: 16),
@@ -83,9 +74,9 @@ class _SplashScreenState extends State<SplashScreen>
                     builder: (context, _) => LinearProgressIndicator(
                       value: _controller.value,
                       minHeight: 8,
-                      backgroundColor: Colors.white.withValues(alpha: 0.12),
-                      valueColor:
-                          const AlwaysStoppedAnimation<Color>(AppPalette.gold),
+                      backgroundColor: Colors.white.withValues(alpha: 0.22),
+                      valueColor: const AlwaysStoppedAnimation<Color>(
+                          AppPalette.adventure),
                     ),
                   ),
                 ),
@@ -93,41 +84,6 @@ class _SplashScreenState extends State<SplashScreen>
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _MiniTile extends StatelessWidget {
-  const _MiniTile(
-      {required this.value, required this.color, this.darkText = false});
-  final String value;
-  final Color color;
-  final bool darkText;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 72,
-      height: 72,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
-          BoxShadow(
-              color: color.withValues(alpha: 0.45),
-              blurRadius: 16,
-              offset: const Offset(0, 8))
-        ],
-      ),
-      child: Text(
-        value,
-        style: TextStyle(
-          color: darkText ? const Color(0xFF5A3400) : Colors.white,
-          fontWeight: FontWeight.w900,
-          fontSize: 24,
         ),
       ),
     );

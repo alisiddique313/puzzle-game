@@ -22,22 +22,28 @@ class AppPalette {
   static const blue = Color(0xFF4D8DFF);
   static const deepPurple = Color(0xFF6B2BD6);
 
+  static const sky = Color(0xFF1C6BE0);
+  static const skyDeep = Color(0xFF1558C4);
+  static const adventure = Color(0xFFFF9A2E);
+  static const classic = Color(0xFF2ED3B7);
+  static const more = Color(0xFFC44DFF);
+
   static const darkGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0xFF160B33), Color(0xFF0B0618), Color(0xFF1A0833)],
+    colors: [Color(0xFF2A7AF0), Color(0xFF1C6BE0), Color(0xFF1558C4)],
   );
 
   static const lightGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0xFFF7F1FF), Color(0xFFEEE6FF), Color(0xFFE4D8FF)],
+    colors: [Color(0xFF3B8CFF), Color(0xFF1C6BE0), Color(0xFF1760D0)],
   );
 
   static const neonButton = LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
-    colors: [Color(0xFF9B3DFF), Color(0xFF6A1BFF)],
+    colors: [Color(0xFFFFB14A), Color(0xFFFF8A1F)],
   );
 
   static TileStyle tileStyle(int value, {required bool dark}) {
@@ -80,10 +86,10 @@ class AppPalette {
           return const TileStyle(
               Color(0xFF2A1050), Colors.white, Color(0xFF6A3AA8));
         }
-        return TileStyle(
-          dark ? const Color(0xFF24183F) : const Color(0xFFD9CCF2),
+        return const TileStyle(
+          Color(0xFF0F469E),
           Colors.transparent,
-          dark ? const Color(0xFF2E2150) : const Color(0xFFE8DFFF),
+          Color(0xFF1454B8),
         );
     }
   }

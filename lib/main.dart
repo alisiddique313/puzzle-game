@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'audio/game_audio.dart';
 import 'game/engine.dart';
-import 'screens/play_screen.dart';
+import 'screens/home_screen.dart';
 import 'screens/splash_screen.dart';
 import 'state/app_state.dart';
 import 'theme/app_theme.dart';
@@ -17,9 +17,7 @@ Future<void> main() async {
   await SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
   final prefs = await SharedPreferences.getInstance();
-  final legacyDark = prefs.getBool('dark_theme');
-  final themeMode = prefs.getString('theme_mode') ??
-      ((legacyDark ?? true) ? 'dark' : 'light');
+  final themeMode = prefs.getString('theme_mode') ?? 'light';
   GameState? savedGame;
   final rawGame = prefs.getString('current_game');
   if (rawGame != null) {
@@ -77,8 +75,6 @@ class _PuzzleAppState extends ConsumerState<PuzzleApp> {
 
   @override
   Widget build(BuildContext context) {
-    final themeMode = ref.watch(themeModeProvider);
-
     ref.listen(
         bestProvider, (previous, value) => persistInt('best_score', value));
     ref.listen(themeModeProvider,
@@ -105,14 +101,10 @@ class _PuzzleAppState extends ConsumerState<PuzzleApp> {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      themeMode: switch (themeMode) {
-        'light' => ThemeMode.light,
-        'system' => ThemeMode.system,
-        _ => ThemeMode.dark,
-      },
+      themeMode: ThemeMode.light,
       home: _showSplash
           ? SplashScreen(onFinished: () => setState(() => _showSplash = false))
-          : const PlayScreen(),
+          : const HomeScreen(),
     );
   }
 }

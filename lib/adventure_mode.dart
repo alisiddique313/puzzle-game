@@ -160,7 +160,7 @@ class _AdventureMapScreenState extends State<AdventureMapScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
+    const dark = false;
     return PremiumBackground(
       dark: dark,
       child: Scaffold(
@@ -168,141 +168,155 @@ class _AdventureMapScreenState extends State<AdventureMapScreen> {
         body: SafeArea(
           child: _loading
               ? const Center(child: CircularProgressIndicator())
-              : ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
-                  children: [
-                    Row(
+              : Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 520),
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
                       children: [
-                        CircleIconButton(
-                          tooltip: 'Back',
-                          icon: Icons.arrow_back_rounded,
-                          dark: dark,
-                          onPressed: () => Navigator.maybePop(context),
-                        ),
-                        const Expanded(
-                          child: Text('Adventure',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                  fontSize: 24, fontWeight: FontWeight.w800)),
-                        ),
-                        const SizedBox(width: 42),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                            colors: [Color(0xFF34304D), Color(0xFF202638)]),
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Row(
-                            children: [
-                              Icon(Icons.explore_rounded,
-                                  color: AppPalette.gold, size: 25),
-                              SizedBox(width: 9),
-                              Text('NUMBER QUEST',
+                        Row(
+                          children: [
+                            CircleIconButton(
+                              tooltip: 'Back',
+                              icon: Icons.arrow_back_rounded,
+                              dark: dark,
+                              onPressed: () => Navigator.maybePop(context),
+                            ),
+                            const Expanded(
+                              child: Text('Adventure',
+                                  textAlign: TextAlign.center,
                                   style: TextStyle(
-                                      color: AppPalette.gold,
-                                      fontWeight: FontWeight.w900,
-                                      letterSpacing: 1.5,
-                                      fontSize: 11)),
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.w800,
+                                      color: Colors.white)),
+                            ),
+                            const SizedBox(width: 42),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        Container(
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                                colors: [Color(0xFFFFB14A), Color(0xFFFF8A1F)]),
+                            borderRadius: BorderRadius.circular(24),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Row(
+                                children: [
+                                  Icon(Icons.explore_rounded,
+                                      color: Colors.white, size: 25),
+                                  SizedBox(width: 9),
+                                  Text('NUMBER QUEST',
+                                      style: TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w900,
+                                          letterSpacing: 1.5,
+                                          fontSize: 11)),
+                                ],
+                              ),
+                              const SizedBox(height: 13),
+                              const Text('Your journey starts here.',
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 23,
+                                      fontWeight: FontWeight.w900)),
+                              const SizedBox(height: 6),
+                              Text(
+                                '${_progress.completedLevels} of 30 levels completed  ·  ${_progress.totalStars}/90 stars',
+                                style: const TextStyle(
+                                    color: Color(0xF2FFFFFF), fontSize: 12),
+                              ),
+                              const SizedBox(height: 14),
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(20),
+                                child: LinearProgressIndicator(
+                                  value: _progress.completedLevels / 30,
+                                  minHeight: 8,
+                                  backgroundColor:
+                                      Colors.white.withValues(alpha: .35),
+                                  valueColor:
+                                      const AlwaysStoppedAnimation<Color>(
+                                          Colors.white),
+                                ),
+                              ),
                             ],
                           ),
-                          const SizedBox(height: 13),
-                          const Text('Your journey starts here.',
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 23,
-                                  fontWeight: FontWeight.w900)),
-                          const SizedBox(height: 6),
-                          Text(
-                            '${_progress.completedLevels} of 30 levels completed  ·  ${_progress.totalStars}/90 stars',
-                            style: const TextStyle(
-                                color: Color(0xFFC5C7D1), fontSize: 12),
-                          ),
-                          const SizedBox(height: 14),
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(20),
-                            child: LinearProgressIndicator(
-                              value: _progress.completedLevels / 30,
-                              minHeight: 8,
-                              backgroundColor:
-                                  Colors.white.withValues(alpha: .14),
-                              valueColor: const AlwaysStoppedAnimation<Color>(
-                                  AppPalette.gold),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 22),
-                    Row(
-                      children: [
-                        const Expanded(
-                            child: Text('LEVEL PATH',
-                                style: TextStyle(
+                        ),
+                        const SizedBox(height: 22),
+                        Row(
+                          children: [
+                            const Expanded(
+                                child: Text('LEVEL PATH',
+                                    style: TextStyle(
+                                        fontSize: 11,
+                                        letterSpacing: 1.4,
+                                        fontWeight: FontWeight.w900,
+                                        color: Colors.white))),
+                            Text('${_progress.highestUnlocked}/30 unlocked',
+                                style: const TextStyle(
                                     fontSize: 11,
-                                    letterSpacing: 1.4,
-                                    fontWeight: FontWeight.w900,
-                                    color: AppPalette.muted))),
-                        Text('${_progress.highestUnlocked}/30 unlocked',
-                            style: const TextStyle(
-                                fontSize: 11,
-                                color: AppPalette.muted,
-                                fontWeight: FontWeight.w700)),
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w700)),
+                          ],
+                        ),
+                        const SizedBox(height: 15),
+                        Container(
+                          padding: const EdgeInsets.fromLTRB(10, 20, 10, 20),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(24),
+                          ),
+                          child: Column(
+                            children: List.generate(10, (row) {
+                              final first = row * 3 + 1;
+                              final order = row.isEven
+                                  ? <int>[first, first + 1, first + 2]
+                                  : <int>[first + 2, first + 1, first];
+                              return Padding(
+                                padding:
+                                    EdgeInsets.only(bottom: row == 9 ? 0 : 18),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
+                                  children: order.map((number) {
+                                    final level =
+                                        AdventureLevel.all[number - 1];
+                                    final unlocked =
+                                        _progress.isUnlocked(number);
+                                    final earned = _progress.starsFor(number);
+                                    final completed = earned > 0;
+                                    final current =
+                                        number == _progress.highestUnlocked &&
+                                            !completed;
+                                    return _LevelNode(
+                                      level: level,
+                                      unlocked: unlocked,
+                                      completed: completed,
+                                      current: current,
+                                      stars: earned,
+                                      onTap: () => _openLevel(level),
+                                    );
+                                  }).toList(),
+                                ),
+                              );
+                            }),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        const Text(
+                          'Complete a level to unlock the next one. Replay any unlocked level to improve your stars.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              color: Color(0xE6FFFFFF),
+                              fontSize: 11,
+                              height: 1.5),
+                        ),
                       ],
                     ),
-                    const SizedBox(height: 15),
-                    Container(
-                      padding: const EdgeInsets.fromLTRB(10, 20, 10, 20),
-                      decoration: BoxDecoration(
-                        color: dark ? const Color(0xCC1A1033) : Colors.white,
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      child: Column(
-                        children: List.generate(10, (row) {
-                          final first = row * 3 + 1;
-                          final order = row.isEven
-                              ? <int>[first, first + 1, first + 2]
-                              : <int>[first + 2, first + 1, first];
-                          return Padding(
-                            padding: EdgeInsets.only(bottom: row == 9 ? 0 : 18),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              children: order.map((number) {
-                                final level = AdventureLevel.all[number - 1];
-                                final unlocked = _progress.isUnlocked(number);
-                                final earned = _progress.starsFor(number);
-                                final completed = earned > 0;
-                                final current =
-                                    number == _progress.highestUnlocked &&
-                                        !completed;
-                                return _LevelNode(
-                                  level: level,
-                                  unlocked: unlocked,
-                                  completed: completed,
-                                  current: current,
-                                  stars: earned,
-                                  onTap: () => _openLevel(level),
-                                );
-                              }).toList(),
-                            ),
-                          );
-                        }),
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    const Text(
-                      'Complete a level to unlock the next one. Replay any unlocked level to improve your stars.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: AppPalette.muted, fontSize: 11, height: 1.5),
-                    ),
-                  ],
+                  ),
                 ),
         ),
       ),
@@ -521,135 +535,146 @@ class _AdventureGameScreenState extends State<AdventureGameScreen> {
   @override
   Widget build(BuildContext context) {
     final target = widget.level.targetTile;
-    final dark = Theme.of(context).brightness == Brightness.dark;
+    const dark = false;
     return PremiumBackground(
       dark: dark,
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: SafeArea(
           child: LayoutBuilder(builder: (context, constraints) {
-            final boardSize =
-                min(constraints.maxWidth - 36, constraints.maxHeight * .52);
-            return ListView(
-              padding: const EdgeInsets.fromLTRB(18, 8, 18, 22),
-              children: [
-                Row(
+            final boardSize = min(min(constraints.maxWidth - 36, 484),
+                    constraints.maxHeight * .52)
+                .toDouble();
+            return Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 520),
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(18, 8, 18, 22),
                   children: [
-                    CircleIconButton(
-                      tooltip: 'Back',
-                      icon: Icons.arrow_back_rounded,
-                      dark: dark,
-                      onPressed: () => Navigator.maybePop(context),
-                    ),
-                    Expanded(
-                      child: Text('Level ${widget.level.number}',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                              fontWeight: FontWeight.w900, fontSize: 22)),
-                    ),
-                    CircleIconButton(
-                      tooltip: 'Restart level',
-                      icon: Icons.refresh_rounded,
-                      dark: dark,
-                      onPressed: () => setState(_newBoard),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Container(
-                  padding: const EdgeInsets.all(18),
-                  decoration: BoxDecoration(
-                    color: AppPalette.gold.withValues(alpha: .15),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                        color: AppPalette.gold.withValues(alpha: .35)),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.flag_rounded,
-                          color: AppPalette.gold, size: 28),
-                      const SizedBox(width: 12),
-                      Expanded(
-                          child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text('LEVEL OBJECTIVE',
-                              style: TextStyle(
-                                  fontSize: 10,
-                                  letterSpacing: 1.2,
-                                  fontWeight: FontWeight.w900,
-                                  color: AppPalette.muted)),
-                          const SizedBox(height: 4),
-                          Text('Create a $target tile',
-                              style: const TextStyle(
-                                  fontSize: 19, fontWeight: FontWeight.w900)),
-                        ],
-                      )),
-                      Text('${_game.highestTile}/$target',
-                          style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w900,
-                              color: AppPalette.gold)),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 15),
-                Row(
-                  children: [
-                    Expanded(
-                        child: AnimatedScoreBadge(
-                            label: 'SCORE',
-                            value: _game.score,
-                            icon: Icons.stars_rounded,
-                            dark: dark)),
-                    const SizedBox(width: 10),
-                    Expanded(
-                        child: AnimatedScoreBadge(
-                            label: 'BEST TILE',
-                            value: _game.highestTile,
-                            icon: Icons.diamond_rounded,
-                            dark: dark)),
-                  ],
-                ),
-                const SizedBox(height: 18),
-                Center(
-                  child: SizedBox(
-                    width: boardSize,
-                    height: boardSize,
-                    child: GameBoard(game: _game, dark: dark, onMove: _move),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                if (_game.over && !_completed)
-                  Container(
-                    padding: const EdgeInsets.all(15),
-                    decoration: BoxDecoration(
-                        color: Colors.redAccent.withValues(alpha: .1),
-                        borderRadius: BorderRadius.circular(16)),
-                    child: Column(
+                    Row(
                       children: [
-                        const Text('No more moves!',
-                            style: TextStyle(fontWeight: FontWeight.w900)),
-                        const SizedBox(height: 8),
-                        NeonPrimaryButton(
-                            label: 'TRY AGAIN',
-                            icon: Icons.refresh_rounded,
-                            onPressed: () => setState(_newBoard)),
+                        CircleIconButton(
+                          tooltip: 'Back',
+                          icon: Icons.arrow_back_rounded,
+                          dark: dark,
+                          onPressed: () => Navigator.maybePop(context),
+                        ),
+                        Expanded(
+                          child: Text('Level ${widget.level.number}',
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 22,
+                                  color: Colors.white)),
+                        ),
+                        CircleIconButton(
+                          tooltip: 'Restart level',
+                          icon: Icons.refresh_rounded,
+                          dark: dark,
+                          onPressed: () => setState(_newBoard),
+                        ),
                       ],
                     ),
-                  )
-                else
-                  const Text(
-                      'Swipe in any direction to combine matching tiles.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: AppPalette.muted, fontSize: 12)),
-                const SizedBox(height: 8),
-                Text(
-                    'Earn up to 3 stars: ${widget.level.oneStarScore} / ${widget.level.twoStarScore} / ${widget.level.threeStarScore} score',
-                    textAlign: TextAlign.center,
-                    style:
-                        const TextStyle(color: AppPalette.muted, fontSize: 10)),
-              ],
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.all(18),
+                      decoration: BoxDecoration(
+                        color: AppPalette.gold.withValues(alpha: .15),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                            color: AppPalette.gold.withValues(alpha: .35)),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.flag_rounded,
+                              color: AppPalette.gold, size: 28),
+                          const SizedBox(width: 12),
+                          Expanded(
+                              child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text('LEVEL OBJECTIVE',
+                                  style: TextStyle(
+                                      fontSize: 10,
+                                      letterSpacing: 1.2,
+                                      fontWeight: FontWeight.w900,
+                                      color: Color(0xFF6B4A12))),
+                              const SizedBox(height: 4),
+                              Text('Create a $target tile',
+                                  style: const TextStyle(
+                                      fontSize: 19,
+                                      fontWeight: FontWeight.w900)),
+                            ],
+                          )),
+                          Text('${_game.highestTile}/$target',
+                              style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w900,
+                                  color: AppPalette.gold)),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 15),
+                    Row(
+                      children: [
+                        Expanded(
+                            child: AnimatedScoreBadge(
+                                label: 'SCORE',
+                                value: _game.score,
+                                icon: Icons.stars_rounded,
+                                dark: dark)),
+                        const SizedBox(width: 10),
+                        Expanded(
+                            child: AnimatedScoreBadge(
+                                label: 'BEST TILE',
+                                value: _game.highestTile,
+                                icon: Icons.diamond_rounded,
+                                dark: dark)),
+                      ],
+                    ),
+                    const SizedBox(height: 18),
+                    Center(
+                      child: SizedBox(
+                        width: boardSize,
+                        height: boardSize,
+                        child:
+                            GameBoard(game: _game, dark: dark, onMove: _move),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    if (_game.over && !_completed)
+                      Container(
+                        padding: const EdgeInsets.all(15),
+                        decoration: BoxDecoration(
+                            color: Colors.redAccent.withValues(alpha: .1),
+                            borderRadius: BorderRadius.circular(16)),
+                        child: Column(
+                          children: [
+                            const Text('No more moves!',
+                                style: TextStyle(fontWeight: FontWeight.w900)),
+                            const SizedBox(height: 8),
+                            NeonPrimaryButton(
+                                label: 'TRY AGAIN',
+                                icon: Icons.refresh_rounded,
+                                onPressed: () => setState(_newBoard)),
+                          ],
+                        ),
+                      )
+                    else
+                      const Text(
+                          'Swipe in any direction to combine matching tiles.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              color: Color(0xE6FFFFFF), fontSize: 12)),
+                    const SizedBox(height: 8),
+                    Text(
+                        'Earn up to 3 stars: ${widget.level.oneStarScore} / ${widget.level.twoStarScore} / ${widget.level.threeStarScore} score',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            color: Color(0xE6FFFFFF), fontSize: 10)),
+                  ],
+                ),
+              ),
             );
           }),
         ),
