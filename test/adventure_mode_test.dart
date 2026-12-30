@@ -6,7 +6,8 @@ void main() {
     expect(AdventureLevel.all, hasLength(30));
     expect(AdventureLevel.all.first.number, 1);
     expect(AdventureLevel.all.last.number, 30);
-    expect(AdventureLevel.all.first.targetTile, lessThan(AdventureLevel.all.last.targetTile));
+    expect(AdventureLevel.all.first.targetTile,
+        lessThan(AdventureLevel.all.last.targetTile));
   });
 
   test('only the first level is unlocked for a new player', () {
@@ -33,10 +34,8 @@ void main() {
   });
 
   test('progress survives JSON serialization', () {
-    final original = const AdventureProgress()
-        .complete(1, 3)
-        .complete(2, 2)
-        .complete(3, 1);
+    final original =
+        const AdventureProgress().complete(1, 3).complete(2, 2).complete(3, 1);
     final restored = AdventureProgress.fromJson(original.toJson());
     expect(restored.highestUnlocked, 4);
     expect(restored.starsFor(1), 3);

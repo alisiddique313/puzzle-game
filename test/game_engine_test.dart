@@ -6,7 +6,8 @@ import 'package:puzzle_game/game/engine.dart';
 void main() {
   test('starts with exactly two tiles', () {
     final game = GameEngine.newGame();
-    expect(game.board.expand((row) => row).where((value) => value != 0).length, 2);
+    expect(
+        game.board.expand((row) => row).where((value) => value != 0).length, 2);
   });
 
   test('merges equal tiles and scores correctly', () {
@@ -168,5 +169,4 @@ void main() {
 
     expect(state.board, originalBoard);
   });
-
 }

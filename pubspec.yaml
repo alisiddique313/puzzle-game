@@ -1,10 +1,11 @@
 name: puzzle_game
 description: Premium offline-first 2048 puzzle game for Android and iOS.
 publish_to: "none"
-version: 1.0.4+5
+version: 1.0.7+8
 environment:
   sdk: ">=3.4.0 <4.0.0"
 dependencies:
+  audioplayers: ^6.8.1
   flutter:
     sdk: flutter
   flutter_riverpod: ^2.6.1
@@ -16,3 +17,19 @@ dev_dependencies:
   flutter_lints: ^5.0.0
 flutter:
   uses-material-design: true
+  assets:
+    - assets/icon/app_icon.png
+    - assets/splash/splash.png
+    - assets/logo/logo.png
+    - assets/logo/mascot.png
+    - assets/logo/stats_icon.png
+    - assets/logo/help_icon.png
+    - assets/audio/move.wav
+    - assets/audio/merge.wav
+    - assets/audio/win.wav
+    - assets/audio/lose.wav
+    - assets/audio/music.wav
+  fonts:
+    - family: Outfit
+      fonts:
+        - asset: assets/fonts/Outfit.ttf

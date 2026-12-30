@@ -19,7 +19,7 @@ jobs:
       - name: Generate Android platform scaffolding
         run: flutter create --platforms=android --project-name puzzle_game --org com.alisiddique313 .
       - name: Apply Puzzle app branding
-        run: python3 tool/configure_android_branding.py && mkdir -p android/app/src/main/res/drawable && cp tool/android/puzzle_launcher.xml android/app/src/main/res/drawable/puzzle_launcher.xml
+        run: python3 tool/configure_android_branding.py
       - run: dart format .
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter pub get
